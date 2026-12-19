@@ -266,7 +266,7 @@ impl WireCodec for ElevenLabsCodec {
                 "is_error": result.is_error,
             }),
             ClientCommand::ActivityStart => json!({ "type": "user_activity" }),
-            ClientCommand::ActivityEnd | ClientCommand::Interrupt | ClientCommand::Close => {
+            ClientCommand::ActivityEnd | ClientCommand::Interrupt | ClientCommand::Close | ClientCommand::Image { .. } => {
                 return Vec::new();
             }
         };

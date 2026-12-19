@@ -48,6 +48,15 @@ impl LiveSender {
         self.send(ClientCommand::Audio(pcm16.into())).await
     }
 
+    /// Sends a still picture the user is showing (a camera frame); ignored by providers that can't see.
+    ///
+    /// # Errors
+    ///
+    /// [`Error::Closed`] once the session has ended.
+    pub async fn send_image(&self, mime_type: impl Into<String>, data: impl Into<Bytes>) -> Result<()> {
+        self.send(ClientCommand::Image { mime_type: mime_type.into(), data: data.into() }).await
+    }
+
     /// Sends a typed user message.
     ///
     /// # Errors

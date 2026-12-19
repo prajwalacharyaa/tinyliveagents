@@ -269,6 +269,14 @@ pub enum ClientCommand {
     Audio(Bytes),
     /// A typed user message.
     Text(String),
+    /// A still picture the user is showing (a camera frame, JPEG or PNG). Providers that see (Gemini Live) take
+    /// it as realtime video input; the others ignore it.
+    Image {
+        /// `image/jpeg` or `image/png`.
+        mime_type: String,
+        /// The encoded picture.
+        data: Bytes,
+    },
     /// The answer to a [`LiveEvent::ToolCall`].
     ToolResult(ToolResult),
     /// The user started speaking (manual turn detection).

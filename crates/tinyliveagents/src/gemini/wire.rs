@@ -260,6 +260,11 @@ impl WireCodec for GeminiCodec {
                     }
                 }
             }),
+            ClientCommand::Image { mime_type, data } => json!({
+                "realtimeInput": {
+                    "video": { "data": B64.encode(&data), "mimeType": mime_type }
+                }
+            }),
             ClientCommand::Text(text) => json!({
                 "clientContent": {
                     "turns": [{ "role": "user", "parts": [{ "text": text }] }],

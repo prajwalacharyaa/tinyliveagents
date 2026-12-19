@@ -80,6 +80,10 @@ fn encodes_every_command() {
         "audio/pcm;rate=16000"
     );
 
+    let image = text_of(&c.encode(ClientCommand::Image { mime_type: "image/jpeg".into(), data: Bytes::from_static(&[1, 2, 3]) })[0]);
+    assert_eq!(image["realtimeInput"]["video"]["data"], "AQID");
+    assert_eq!(image["realtimeInput"]["video"]["mimeType"], "image/jpeg");
+
     let text = text_of(&c.encode(ClientCommand::Text("hi".into()))[0]);
     assert_eq!(text["clientContent"]["turns"][0]["parts"][0]["text"], "hi");
     assert_eq!(text["clientContent"]["turnComplete"], true);
