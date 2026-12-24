@@ -271,6 +271,12 @@ impl WireCodec for GeminiCodec {
                     "turnComplete": true,
                 }
             }),
+            ClientCommand::Context(text) => json!({
+                "clientContent": {
+                    "turns": [{ "role": "user", "parts": [{ "text": text }] }],
+                    "turnComplete": false,
+                }
+            }),
             ClientCommand::ToolResult(result) => json!({
                 "toolResponse": {
                     "functionResponses": [{

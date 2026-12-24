@@ -269,6 +269,9 @@ pub enum ClientCommand {
     Audio(Bytes),
     /// A typed user message.
     Text(String),
+    /// Something the agent should know without answering it. Gemini Live takes it as an open turn, `ElevenLabs` as a
+    /// contextual update; the others ignore it.
+    Context(String),
     /// A still picture the user is showing (a camera frame, JPEG or PNG). Providers that see (Gemini Live) take
     /// it as realtime video input; the others ignore it.
     Image {

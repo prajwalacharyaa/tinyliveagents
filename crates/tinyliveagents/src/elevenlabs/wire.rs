@@ -259,6 +259,7 @@ impl WireCodec for ElevenLabsCodec {
                 json!({ "user_audio_chunk": B64.encode(&wire) })
             }
             ClientCommand::Text(text) => json!({ "type": "user_message", "text": text }),
+            ClientCommand::Context(text) => json!({ "type": "contextual_update", "text": text }),
             ClientCommand::ToolResult(result) => json!({
                 "type": "client_tool_result",
                 "tool_call_id": result.call_id,

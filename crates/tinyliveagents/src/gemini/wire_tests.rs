@@ -88,6 +88,10 @@ fn encodes_every_command() {
     assert_eq!(text["clientContent"]["turns"][0]["parts"][0]["text"], "hi");
     assert_eq!(text["clientContent"]["turnComplete"], true);
 
+    let context = text_of(&c.encode(ClientCommand::Context("fyi".into()))[0]);
+    assert_eq!(context["clientContent"]["turns"][0]["parts"][0]["text"], "fyi");
+    assert_eq!(context["clientContent"]["turnComplete"], false);
+
     let result = ToolResult {
         call_id: "c1".into(),
         name: "f".into(),

@@ -66,6 +66,15 @@ impl LiveSender {
         self.send(ClientCommand::Text(text.into())).await
     }
 
+    /// Tells the agent something it doesn't answer.
+    ///
+    /// # Errors
+    ///
+    /// [`Error::Closed`] once the session has ended.
+    pub async fn send_context(&self, text: impl Into<String>) -> Result<()> {
+        self.send(ClientCommand::Context(text.into())).await
+    }
+
     /// Answers a tool call.
     ///
     /// # Errors
